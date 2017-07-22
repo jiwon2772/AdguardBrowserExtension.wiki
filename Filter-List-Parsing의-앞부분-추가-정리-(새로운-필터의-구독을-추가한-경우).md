@@ -27,7 +27,7 @@ Ex) https://filters.adtidy.org/extension/chromium/filters/{filterId}.txt
 2. Request Header를 설정한다. 
 3. Request를 전송한다. 
 ---------------------------------------
-### success (response) : filter rule들이 담긴 txt파일의 load가 끝나면 실행된다.
+#### success (response) : filter rule들이 담긴 txt파일의 load가 끝나면 실행된다.
 1. responseText를 저장한다.
 2. 만약 가져온 Text가 없으면 errorCallback함수를 실행하고 종료한다.
 3. Line Feed와 Carriage Return을 기준으로 삼고, responseText를 line단위로 split하여 어레이에 저장한다.
@@ -37,4 +37,20 @@ Ex) https://filters.adtidy.org/extension/chromium/filters/{filterId}.txt
    3. rule변수를 rules라는 어레이에 push한다.
 5. successCallback(rules)함수를 호출하여 완성된 rules 어레이를 전달한다.
 ---------------------------------------
-### 
+#### successCallback (filterRules)
+1. filter에 대한 몇가지 property(lastUpdateTime, lastCheckTime, loaded 등)를 설정해준다.
+2. 2가지의 event이름으로 notifyListener를 호출한다.
+   1. notifyListeners(adguard.listeners.SUCCESS_DOWNLOAD_FILTER, filter)
+   2. notifyListeners(adguard.listeners.UPDATE_FILTER_RULES, filter, filterRules);
+-----------------------------------------
+#### processFilterEvent (event, filter, rules) : listener에 의해 호출된다.
+1. filterEventsHistory 어레이에 새로운 객체를 push한다. {event: event, filter: filter, rules: rules}
+-----------------------------------------
+#### (anonymous) : timeout에 의해서 호출된다.
+1. filterEventsHistory에 있는 정보를 filterEvents로 옮긴다. 
+2. filterEvents속의 각 객체가 Create RequestFilter를 필요로 하는지 확인한다. (event를 보고 확인)
+3. filterEvents속의 각각의 filterEvent마다 반복문 수행.
+   1. eventByFilter라는 객체에 현재 확인중인 filterEvent에서의 filterId를 key로 하고 현재 확인 중인 filterEvent를 value로 하여 저장한다. (중복을 제거할 수 있다.)
+4. eventByFilter객체 속 filterId 값을 하나씩 반복문을 통해 확인한다.
+   1. 현재 확인중인 filterId의 filterEvent가 rules를 storage에 저장하기를 원하는 대상인지를 확인한다. 
+   2. 맞을 경우, processSaveFilterRulesToStorageEvents함수를 호출한다.
