@@ -6,7 +6,7 @@
 2. start변수에 현재 시간을 저장하고 로그를 남긴다. (rulesFilterMap객체를 새롭게 만든다.)
 3. loadFilterRules()함수를 콜한다.
 -----------------------------------
-#### loadFilterRules
+#### loadFilterRules ()
 1. dfds라는 새로운 array를 정의하고, adguardFilters에 포함된 Filter List의 갯수만큼 반복문을 시행한다.
 2. loop안에서의 행동
    1. adguardFilters에서 index순서대로 하나의 Filter List정보를 filter라는 변수에 저장한다.
@@ -15,6 +15,6 @@
 3. 반복문이 종료되면, ruleFilterMap을 인자로하여 loadFilterRulesToRequestFilter함수를 호출하고 그 반환값을 dfds 어레이에 넣는다.
 4. 모든 필터들을 불러와서 request filter를 재생성한다.
 --------------------------------------
-#### loadFilterRulesFromStorage
+
 
 
