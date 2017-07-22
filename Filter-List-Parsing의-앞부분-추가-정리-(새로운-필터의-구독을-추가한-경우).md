@@ -50,7 +50,10 @@ Ex) https://filters.adtidy.org/extension/chromium/filters/{filterId}.txt
 1. filterEventsHistory에 있는 정보를 filterEvents로 옮긴다. 
 2. filterEvents속의 각 객체가 Create RequestFilter를 필요로 하는지 확인한다. (event를 보고 확인)
 3. filterEvents속의 각각의 filterEvent마다 반복문 수행.
-   1. eventByFilter라는 객체에 현재 확인중인 filterEvent에서의 filterId를 key로 하고 현재 확인 중인 filterEvent를 value로 하여 저장한다. (중복을 제거할 수 있다.)
+   1. eventByFilter라는 객체에 현재 확인중인 filterEvent에서의 filterId를 key로 하고 현재 확인 중인 filterEvent를 value로 하여 저장한다.
 4. eventByFilter객체 속 filterId 값을 하나씩 반복문을 통해 확인한다.
    1. 현재 확인중인 filterId의 filterEvent가 rules를 storage에 저장하기를 원하는 대상인지를 확인한다. 
    2. 맞을 경우, processSaveFilterRulesToStorageEvents함수를 호출한다.
+(앞의 과정을 통해 FilterRules들이 local Storage에 저장이 된것이다. 후에 저장되어있는 Filter Rules가 RequestFilter에 추가된다.)
+------------------------------------------
+
