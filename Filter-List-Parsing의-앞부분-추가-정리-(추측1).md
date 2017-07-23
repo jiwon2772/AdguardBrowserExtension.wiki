@@ -19,5 +19,9 @@
 1. rulesFilterMap을 인자로 하여 onFiltersLoadedFromStorage를 호출한다.
 --------------------------------------
 #### onFiltersLoadedFromStorage (rulesFilterMap, callback)
-1. 
+1. 비어있는 requestFilter를 생성한다. 
+2. async값이 true인지 false인지에 따라 동기방식으로 RequestFilter를 채울지 비동기방식으로 채울지를 결정한다.
+   -> 비동기방식: fillRequestFilterAsync()
+   -> 동기방식: fillRequestFilterSync()
+3. 
 
