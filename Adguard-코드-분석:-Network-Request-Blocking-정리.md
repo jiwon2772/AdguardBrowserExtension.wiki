@@ -198,7 +198,7 @@ return blockingRule;
 
 ----------------------------------------------
 1. urlBlockingFilter가 null이거나, requestUrl이 null이면, null을 반환한다.
-    -> 아니면, RequestFilter.prototype._checkUrlBlockingList를 호출한다.
+    -> 아니면, UrlFilter.prototype._isFiltered를 호출한다.
 ```javascript
 if (this.urlBlockingFilter === null || !requestUrl) {
    return null;
@@ -270,6 +270,15 @@ if (this.rulesWithoutShortcuts.length > 0) {
    }
 }
 ```
+-------------------------------------------
+[shortcuts-lookup-table.js] **ShortcutsLookupTable.prototype.lookupRules (url)**
+
+--------------------------------------------
+1. URL의 길이만큼 반복문을 수행한다. ( i = 0부터 i <= url.length - 6까지)
+   1. 현재 index부터 6개의 chracter를 잘라 hash로 지정한다.
+   2. hash의 값이 lookupTable에 존재하는지 확인한다. 존재할 경우 해당하는 값을 value 변수에 저장
+   3. 만약 value가 존재하면 result에 추가한다.
+2. result를 반환한다. 
 -------------------------------------------
 [url-filter-lookup-table.js] **findFirstRule (rules, url, referrerHost, thirdParty, contentTypes, genericRulesAllowed)**
 
