@@ -1,5 +1,5 @@
 -----------------------------------
-### Filter List Parsing (새로운 필터의 구독을 추가한 경우)
+### Filter List Parsing [1] (새로운 필터의 구독을 추가한 경우)
 -----------------------------------
 #### 초반 Process
 1. content-message-handler.js의 handleMessage가 'onFilterSubscriptionChange'라는 메세지를 받는다. adguard.filters.onFilterListChange(message.filterIds)를 호출한다.
@@ -55,5 +55,11 @@ Ex) https://filters.adtidy.org/extension/chromium/filters/{filterId}.txt
    1. 현재 확인중인 filterId의 filterEvent가 rules를 storage에 저장하기를 원하는 대상인지를 확인한다. 
    2. 맞을 경우, processSaveFilterRulesToStorageEvents함수를 호출한다.
 (앞의 과정을 통해 FilterRules들이 local Storage에 저장이 된것이다. 후에 저장되어있는 Filter Rules가 RequestFilter에 추가된다.)
+
+> #### 가공된 filter rule들의 저장 및 불러오기 방식
+> filterId가 224일때, filterrules_224.txt와 같은 방식으로 저장하고 있다.
+
 ------------------------------------------
+![adguardfilters](https://media.oss.navercorp.com/user/7014/files/2d403798-705f-11e7-8569-4c1e7eb56108)
+
 
