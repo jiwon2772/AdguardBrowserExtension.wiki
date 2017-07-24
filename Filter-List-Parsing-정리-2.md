@@ -1,5 +1,5 @@
 ----------------------------------
-### Filter List Parsing의 앞부분 추가 정리
+### Filter List Parsing [2] 
 ----------------------------------
 #### createRequestFIlter(callback)이 콜백되어 불러진다.
 1. 만약 applicationRunning 값이 false이면 종료한다.
@@ -12,7 +12,9 @@
    1. adguardFilters에서 index순서대로 하나의 Filter List정보를 filter라는 변수에 저장한다.
    2. filter.enable값이 true인지 false인지 확인하여 true인 경우만 다음과정을 진행한다. 
    3. 만약 true라면, loadFilterRulesFromStorage함수에 filter.filterId와 rulesFilterMap을 인자로 하여 호출하고 그 반환값을 dfds어레이에 넣는다. (진행됨에 따라 rulesFilterMap이 채워지게된다.)
-3. 반복문이 종료되면, ruleFilterMap을 인자로하여 loadFilterRulesToRequestFilter함수를 호출하고 그 반환값을 dfds 어레이에 넣는다. (User의 Filter를 가져와서 더 해주는 과정.
+> #### 가공된 filter rule들의 저장 및 불러오기 방식
+> filterId가 224일때, filterrules_224.txt와 같은 방식으로 저장하고 있다.
+3. 반복문이 종료되면, ruleFilterMap을 인자로하여 loadFilterRulesToRequestFilter함수를 호출하고 그 반환값을 dfds 어레이에 넣는다. (User의 Filter를 가져와서 더 해주는 과정이다.)
 4. 모든 필터들을 불러와서 request filter를 재생성한다.
 --------------------------------------
 #### loadAllFilterRulesDone ()
@@ -35,7 +37,7 @@
 1. rulesTexts가 존재하는지 확인한다.
 2. rulesTexts의 갯수만큼 반복문을 수행한다.
    1. uniqueRules에 존재하는 rule인지를 확인하여 이미 존재하면 continue, 존재하지 않으면 uniqueRules에 key:ruleText, value:true를 넣어준다. (중복을 제거하기 위하여)
-   2. addguard.rules.builder.createRule을 호출하여, rule특징에 맞는 rule객체를 만들어서 반환한다. (Filter Parsing에 대한 다른 글 참고)
+   2. addguard.rules.builder.createRule을 호출하여, rule특징에 맞는 rule객체를 만들어서 반환한다. (**Filter Parsing Process 정리[2-1] 참고**)
    3. 반환된 rule객체를 인자로 하여 RequestFilter.addRule함수를 호출한다.
 ------------------------------------------
 #### RequestFilter.prototype.addRule (rule)
