@@ -40,4 +40,37 @@
 ------------------------------------------
 #### RequestFilter.prototype.addRule (rule)
 1. rule이 null값 이거나, ruleText가 없는 경우 error에 대한 log를 찍고 종료한다.
-2. rule을 rule의 Type에 따라 분류하여 각각의 Filter 어레이에 추가한다. (cspFilter, urlWhiteFilter, urlBlockingFilter, cssFilter, scriptFilter
+2. rule을 rule의 Type에 따라 분류하여 각각의 Filter(cspFilter, urlWhiteFilter, urlBlockingFilter, cssFilter, scriptFilter)에 추가한다. (UrlFilter.addRule을 호출)
+-----------------------------------------
+#### UrlFilter.prototype.addRule (rule)
+* UrlFilter객체 내에는 important한 rule을 저장하는 importantRuleTable과 일반적인 rule들을 저장하는 basicRulesTable이 존재한다. 1. rule의 isImportant값을 확인한다.
+   * true이면, importantRulesTable.addRule함수를 호출한다.
+   * false이면, basicRulesTable.addRule함수를 호출한다.
+-----------------------------------------
+#### UrlFilterRuleLookupTable.prototype.addRule (rule)
+* UrlFilterRuleLookupTable객체 내에는 shortcutsLookupTable, domainsLookupTable, rulesWithoutShortcuts가 존재한다.
+1. 먼저 shortcutsLookupTable.addRule함수에 rule을 전달하여 반환값이 true인지 확인한다. 
+2. 만약 반환값이 false이면, domainsLookupTable.addRule함수에 rule을 전달하여 반환값이 true인지 확인한다.
+3. 만약 반환값이 false이면, rulesWithoutShortcuts Array에 현재 rule을 push한다. 
+-----------------------------------------
+#### ShortcutsLookupTable.prototype.addRule (rule)
+1. getRuleShortcut함수에 rule을 전달하여 새로운 shortcut을 받아옵니다.
+   * getRuleShortcut (rule)
+   1. 만약 rule에 shortcut이 없거나, shortcut의 길이가 6보다 작으면 null을 반환한다.
+   2. 앞에서의 경우가 아니라면, shortcut을 (shortcut의 길이 - 6)을 시작 index로 하여 자른다. (뒤에서 부터 6 caracter를 추출)
+2. 만약 새로운 shortcut이 없거나 'http:/'거나 'https:'인 경우, false를 반환한다.
+3. 새로운 shortcut이 lookupTable Map에 존재하지 않으면 새로운 shortcut을 key로하고 rule을 value로 하여 저장한다.
+4. 이미 존재하는 shortcut인 경우, 현재 저장되어있는 객체를 받아서 저장한다.
+   1. 현재 속한 객체가 Array인지 확인한다. 
+   * Array인 경우, 현재 rule을 push하여 추가한다.
+   * Array가 아닌 경우, 기존의 object와 현재의 rule을 [obj, rule]과 같은 모습으로 lookupTable에 저장한다. (Array형식으로 바꿔서 계속해서 저장해준다.)
+5. true를 반환한다.
+-----------------------------------------
+#### domainsLookuptable.prototype.addRule (rule)
+1. 만약 rule이 permittedDomain을 가지고 있지 않으면 false를 return한다.
+2. 현재 rule에 포함된 모든 permittedDomain을 permittedDomains 어레이에 저장한뒤 갯수만큼 반복문을 수행한다.
+   1. lookupTable에서 현재 확인하는 domainName을 key로 가지는 rule들이 있는지 찾는다.
+   2. 없을 경우, 빈 rules 어레이를 만들고, 빈 어레이를 lookupTable에 현재 확인중인 domainName을 key로하여 저장한다.
+   3. 방금 만든 rules 어레이에 현재 확인중인 rule을 저장한다.
+3. true를 반환한다.
+--------------------------------------------
