@@ -1,4 +1,5 @@
-### Filter Parsing Process 정리
+-----------------------------------
+### Filter List Parsing [2-1] 
 ----------------------------------
 [filter-rule-builder.js] **createRule ( ruleText, filterId )**
 
@@ -162,5 +163,8 @@ for (var i = 0; i < parts.length; i++) {
 }
 return longest ? longest.toLowerCase() : null;
 ```
+-----------------------------------------------
+![createrule](https://media.oss.navercorp.com/user/7014/files/45a78d80-7060-11e7-8a27-23db43148ed2)
+
 
 
